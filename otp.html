@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - MART CART</title>
+
+    <link rel="icon" href="abcd.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .otp-box-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .otp-input {
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+            text-align: center;
+            border-radius: 10px;
+            border: 2px solid #0d6efd;
+        }
+
+        .otp-input:focus {
+            box-shadow: 0 0 5px #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+  <div class="login-card custom-card">
+
+    <h2 class="login-title text-center">Enter OTP</h2>
+    <p class="text-center text-muted">Your OTP is <b>2025</b></p>
+
+    <!-- OTP Boxes -->
+    <div class="otp-box-container">
+        <input maxlength="1" class="otp-input" id="o1">
+        <input maxlength="1" class="otp-input" id="o2">
+        <input maxlength="1" class="otp-input" id="o3">
+        <input maxlength="1" class="otp-input" id="o4">
+    </div>
+
+    <button id="verifyBtn" class="btn btn-secondary w-100 mt-2" onclick="verifyOTP()">
+        Verify OTP
+    </button>
+
+    <p id="otpStatus" class="mt-3 fw-bold text-center"></p>
+
+  </div>
+</div>
+
+<script>
+// Auto move
+document.querySelectorAll(".otp-input").forEach((box, index) => {
+    box.addEventListener("keyup", function() {
+        if (box.value.length === 1 && index < 3) {
+            document.querySelectorAll(".otp-input")[index + 1].focus();
+        }
+    });
+});
+
+// Verify
+function verifyOTP() {
+
+    let code =
+        o1.value + o2.value + o3.value + o4.value;
+
+    if (code === "2025") {
+
+        localStorage.setItem("loggedIn", "true");
+
+        otpStatus.style.color = "green";
+        otpStatus.innerHTML = "OTP Verified Successfully ✔";
+
+        setTimeout(() => {
+            window.location.href = "home.html?verified=true";
+        }, 1000);
+
+    } else {
+        otpStatus.style.color = "red";
+        otpStatus.innerHTML = "Incorrect OTP!";
+    }
+}
+</script>
+
+</body>
+</html>

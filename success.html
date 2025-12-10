@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MART CART - Order Success</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { 
+            background: #f0fff0; 
+        }
+        .success-box {
+            max-width: 460px;
+            background: #fff;
+            margin: 120px auto;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+        }
+        .success-box img.icon {
+            width: 100px;
+        }
+        .order-product {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .order-product img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="icon">
+
+    <h2 class="fw-bold text-success">Order Successful!</h2>
+    <p>Your order has been placed successfully 🎉</p>
+
+    <div id="orderPreview" class="order-product"></div>
+
+    <button class="btn btn-primary w-100 mt-3" onclick="continueShopping()">Continue Shopping</button>
+    <button class="btn btn-outline-dark w-100 mt-3" onclick="viewOrders()">View Orders</button>
+</div>
+
+
+<script>
+    // Load saved orders
+    let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+    // Load from Buy Now
+    let buyProduct = JSON.parse(localStorage.getItem("buyProduct") || "null");
+
+    let lastOrder = null;
+
+    // Prefer saved orders
+    if (orders.length > 0) {
+        lastOrder = orders[orders.length - 1];
+    } 
+    // Fallback to Buy Now
+    else if (buyProduct) {
+        lastOrder = {
+            title: buyProduct.title,
+            price: buyProduct.price,
+            img: buyProduct.img,
+            payment: "online"
+        };
+    }
+
+    // Display product details (NO error message)
+    if (lastOrder && lastOrder.title) {
+        document.getElementById("orderPreview").innerHTML = `
+            <img src="${lastOrder.img}">
+            <div>
+                <h5>${lastOrder.title}</h5>
+                <p class="fw-bold text-success">₹${lastOrder.price}</p>
+                <small class="text-muted">Payment: ${lastOrder.payment?.toUpperCase() || "N/A"}</small>
+            </div>
+        `;
+    } else {
+        // Show empty (no message)
+        document.getElementById("orderPreview").innerHTML = "";
+    }
+
+    function continueShopping() {
+        window.location.href = "index.html";
+    }
+
+    function viewOrders() {
+        window.location.href = "orders.html";
+    }
+</script>
+
+</body>
+</html>

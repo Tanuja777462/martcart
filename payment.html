@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MART CART - Payment</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+        .payment-box {
+            max-width: 500px;
+            background: white;
+            margin: 120px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 14px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAYMENT BOX -->
+<div class="payment-box">
+
+    <h3 class="text-center fw-bold">Payment Details</h3>
+    <hr>
+
+    <!-- PRODUCT INFO -->
+    <div id="productInfo" class="mb-3"></div>
+
+    <h5 class="fw-bold mt-3">Select Payment Method</h5>
+
+    <!-- PAYMENT OPTIONS -->
+    <div class="form-check mt-2">
+        <input class="form-check-input" type="radio" name="payMethod" id="upi" value="upi">
+        <label class="form-check-label" for="upi">UPI Payment</label>
+    </div>
+
+    <div class="form-check mt-2">
+        <input class="form-check-input" type="radio" name="payMethod" id="card" value="card">
+        <label class="form-check-label" for="card">Card Payment</label>
+    </div>
+
+    <div class="form-check mt-2">
+        <input class="form-check-input" type="radio" name="payMethod" id="cod" value="cod">
+        <label class="form-check-label" for="cod">Cash on Delivery</label>
+    </div>
+
+    <!-- UPI INPUT -->
+    <div id="upiBox" class="mt-3" style="display:none;">
+        <label class="form-label">Enter UPI ID:</label>
+        <input type="text" id="upiId" class="form-control" placeholder="example@upi">
+    </div>
+
+    <!-- CARD INPUT -->
+    <div id="cardBox" class="mt-3" style="display:none;">
+        <label class="form-label">Card Number:</label>
+        <input type="text" id="cardNum" maxlength="16" class="form-control" placeholder="Enter 16 Digit Card">
+
+        <label class="form-label mt-2">Expiry Date:</label>
+        <input type="month" id="expiry" class="form-control">
+
+        <label class="form-label mt-2">CVV:</label>
+        <input type="password" maxlength="3" id="cvv" class="form-control" placeholder="123">
+    </div>
+
+    <button class="btn btn-success w-100 mt-4" onclick="processPayment()">Pay Now</button>
+
+</div>
+
+<script>
+    // Load selected product from cart or buy now
+    const product = JSON.parse(localStorage.getItem("buyProduct"));
+
+    if (!product) {
+        alert("No product selected for payment!");
+        window.location.href = "cart.html";
+    }
+
+    // Display product info
+    document.getElementById("productInfo").innerHTML = `
+        <div class="d-flex align-items-center">
+            <img src="${product.img}" class="product-img">
+            <div class="ms-3">
+                <h5>${product.title}</h5>
+                <p class="text-success fw-bold">₹${product.price}</p>
+            </div>
+        </div>
+    `;
+
+    // Show/Hide Payment Fields
+    document.querySelectorAll("input[name='payMethod']").forEach(r => {
+        r.addEventListener("change", () => {
+            document.getElementById("upiBox").style.display = r.value === "upi" ? "block" : "none";
+            document.getElementById("cardBox").style.display = r.value === "card" ? "block" : "none";
+        });
+    });
+
+    // ORDER PROCESSING
+    function processPayment() {
+        const method = document.querySelector("input[name='payMethod']:checked");
+
+        if (!method) {
+            alert("Please select a payment method!");
+            return;
+        }
+
+        if (method.value === "upi") {
+            let upi = document.getElementById("upiId").value.trim();
+            if (upi.length < 5 || !upi.includes("@")) {
+                alert("Enter a valid UPI ID!");
+                return;
+            }
+        }
+
+        if (method.value === "card") {
+            let num = document.getElementById("cardNum").value.trim();
+            let cvv = document.getElementById("cvv").value.trim();
+            if (num.length !== 16 || cvv.length !== 3) {
+                alert("Enter valid card details!");
+                return;
+            }
+        }
+
+        // SAVE ORDER
+        let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        const newOrder = {
+            title: product.title,
+            price: product.price,
+            img: product.img,
+            date: new Date().toLocaleString(),
+            payment: method.value
+        };
+        orders.push(newOrder);
+
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        // Redirect to success page
+        window.location.href = "success.html";
+    }
+</script>
+
+</body>
+</html>

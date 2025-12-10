@@ -1,0 +1,328 @@
+/* =========================================
+   GENERAL
+========================================= */
+body {
+    background-color: #f5f5f5;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    background-image: url('abcd.png');
+    background-size: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* =========================================
+   NAVBAR & LOGO
+========================================= */
+.navbar-brand img,
+.logo-img {
+    height: 70px;
+}
+
+.search-container {
+    background-color: #e8f0ff;
+    width: 50%;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border-radius: 12px;
+    margin: 0 auto;
+}
+
+.search-container input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+}
+
+.search-icon {
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.nav-link { 
+    color: #000 !important; 
+    font-size: 16px;
+}
+
+.nav-link:hover { 
+    color: #0d6efd !important; 
+}
+
+/* =========================================
+   LOGIN DROPDOWN 
+========================================= */
+.dropdown-menu {
+    width: 260px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background-color: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.15) !important;
+}
+
+.dropdown-item {
+    padding: 12px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 15px !important;
+    background: #ffffff !important;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f6 !important;
+}
+
+/* =========================================
+   LOGIN PAGE BOX
+========================================= */
+.login-wrapper {
+    margin-top: 145px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    width: 430px;
+    padding: 36px;
+    border-radius: 14px;
+}
+
+.login-card .form-control {
+    height: 48px;
+    font-size: 16px;
+    padding: 10px 14px;
+}
+
+.login-card .btn {
+    height: 48px;
+    font-size: 17px;
+    border-radius: 8px;
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   CORNER LOGOS & BACKGROUND LOGO
+========================================= */
+.corner-logo {
+    position: fixed;
+    width: 70px;
+    opacity: 0.25;
+    z-index: 10;
+}
+
+.corner-top-left { top: 10px; left: 10px; }
+.corner-top-right { top: 10px; right: 10px; }
+.corner-bottom-left { bottom: 10px; left: 10px; }
+.corner-bottom-right { bottom: 10px; right: 10px; }
+
+.center-big-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 350px;
+    opacity: 0.15;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.logo-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('abcd.png');
+    background-size: 120px;
+    background-repeat: repeat;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+/* =========================================
+   CARD STYLE
+========================================= */
+.custom-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    background-color: #ffffff;
+}
+
+/* =========================================
+   THREE DOTS MENU
+========================================= */
+.dots {
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 10px;
+}
+
+.more-menu {
+    width: 240px !important;
+    padding: 5px 0 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.15) !important;
+    left: 0 !important;
+    transform: translateX(-70%) !important;
+}
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+.category-grid-section {
+    margin-top: 200px !important;
+    padding: 20px 0;
+}
+
+.category-box {
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: transform .25s ease;
+    position: relative;
+}
+
+.category-box:hover { transform: translateY(-6px); }
+
+.category-box.active p {
+    color: #0d6efd !important;
+    font-weight: 700;
+}
+
+.cat-icon-wrap {
+    width: 90px;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 3px 12px rgba(0,0,0,0.15);
+}
+
+.category-grid-img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.category-box p {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   (OLD) BASIC DROPDOWN — USED AS BASE
+========================================= */
+.subcategory-dropdown {
+    position: absolute;
+    top: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 18px rgba(0,0,0,0.15);
+    padding: 8px 0;
+    display: none;
+    z-index: 1000;
+}
+
+.subcategory-dropdown.show {
+    display: block;
+}
+
+/* =========================================
+   NEW UPDATED DROPDOWN (WITH IMAGES)
+========================================= */
+.subcategory-dropdown {
+    width: 230px !important;
+    padding: 10px 0 !important;
+}
+
+.subcategory-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.subcategory-item:hover {
+    background: #eaf1ff;
+    padding-left: 20px;
+}
+
+.subcategory-item img {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.subcategory-dropdown b {
+    font-size: 14px;
+    padding: 8px 14px;
+    display: block;
+    margin-top: 6px;
+    background: #f7f7f7;
+    border-left: 4px solid #0d6efd;
+}
+
+/* =========================================
+   TOP DEALS SECTION
+========================================= */
+.top-deals-section {
+    margin-top: 40px;
+}
+
+.top-deals-card {
+    min-height: 320px;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: transform .2s ease;
+    background-color: #ffffff;
+}
+
+.top-deals-card:hover {
+    transform: translateY(-5px);
+}
+
+.top-deals-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =========================================
+   PAGE WRAPPER
+========================================= */
+.page-wrapper {
+    margin-top: 160px;
+}
+footer {
+            text-align: center;
+            padding-top: 50px;
+            padding-bottom: 20px;
+            color: black;
+        }

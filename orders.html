@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Orders - MART CART</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .orders-box {
+            width: 90%;
+            margin: 120px auto;
+            padding: 20px;
+        }
+        .order-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .empty-box {
+            text-align: center;
+            padding: 40px;
+            font-size: 20px;
+            color: #777;
+        }
+        .btn-back {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="orders-box">
+    <h2 class="fw-bold mb-4">📦 Your Orders</h2>
+
+    <div id="ordersContainer"></div>
+
+    <!-- UPDATED BUTTON -->
+    <button class="btn btn-primary btn-back" onclick="location.href='home.html'">
+        ⬅ Continue Shopping
+    </button>
+</div>
+
+<script>
+// Load orders from localStorage
+let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+let container = document.getElementById("ordersContainer");
+
+if (orders.length === 0) {
+    container.innerHTML = `
+        <div class="empty-box">
+            No orders yet. Start shopping!
+        </div>
+    `;
+} else {
+    orders.forEach((order, index) => {
+        container.innerHTML += `
+            <div class="order-card">
+                <h5 class="fw-bold">${order.name}</h5>
+                <p class="text-success">Price: ₹${order.price}</p>
+                <p>Order ID: MC${1000 + index}</p>
+                <p>Status: <span class="text-primary fw-bold">Confirmed</span></p>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

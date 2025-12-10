@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MART CART - Home</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="abcd.png">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PROTECTION -->
+<script>
+if (localStorage.getItem("loggedIn") !== "true") {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+</script>
+
+<!-- BACKGROUND BRANDING EFFECTS -->
+<div class="logo-pattern"></div>
+<img src="abcd.png" class="corner-logo corner-top-left">
+<img src="abcd.png" class="corner-logo corner-top-right">
+<img src="abcd.png" class="corner-logo corner-bottom-left">
+<img src="abcd.png" class="corner-logo corner-bottom-right">
+<img src="abcd.png" class="center-big-logo">
+
+<!-- ================= NAVBAR START ================= -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-white">
+  <div class="container-fluid px-4">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="abcd.png" class="logo-img" alt="MART CART">
+    </a>
+
+    <!-- Search Bar -->
+    <div class="search-container mx-auto">
+      <input type="text" placeholder="Search for Products, Brands and More">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- Right Menu -->
+    <ul class="navbar-nav ms-auto align-items-center">
+
+      <!-- LOGIN DROPDOWN UPDATED -->
+      <li class="nav-item dropdown me-4">
+
+        <button class="btn btn-primary dropdown-toggle d-flex align-items-center"
+                id="loginDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle me-2"></i> Login
+        </button>
+
+        <ul class="dropdown-menu shadow" aria-labelledby="loginDropdown">
+
+          <div class="d-flex justify-content-between mb-2 px-2">
+            <span class="text-muted">New customer?</span>
+            <a href="signup.html" class="fw-bold text-primary">Sign Up</a>
+          </div>
+
+          <hr>
+
+          <!-- UPDATED LINKS -->
+          <li class="dropdown-item" onclick="location.href='profile.html'">
+            <i class="bi bi-person-fill"></i> My Profile
+          </li>
+
+          <li class="dropdown-item" onclick="location.href='orders.html'">
+            <i class="bi bi-box-seam"></i> Orders
+          </li>
+
+          <li class="dropdown-item" onclick="location.href='wishlist.html'">
+            <i class="bi bi-heart-fill"></i> Wishlist
+          </li>
+
+          <li class="dropdown-item">
+            <i class="bi bi-star-fill"></i> Rewards
+          </li>
+
+          <li class="dropdown-item">
+            <i class="bi bi-gift-fill"></i> Gift Cards
+          </li>
+
+        </ul>
+      </li>
+
+      <!-- Cart -->
+      <li class="nav-item d-flex align-items-center me-4">
+        <span class="nav-icon">🛒</span>
+        <a href="cart.html" class="nav-link">Cart</a>
+      </li>
+
+      <!-- Become Seller -->
+      <li class="nav-item d-flex align-items-center me-4">
+        <span class="nav-icon">📦</span>
+        <a href="seller.html" class="nav-link">Become a Seller</a>
+      </li>
+
+      <!-- THREE DOTS MENU -->
+      <li class="nav-item dropdown me-3">
+          <span class="dots" id="moreDropdown">⋮</span>
+
+          <ul class="dropdown-menu more-menu" id="moreMenu">
+
+              <li class="dropdown-item">
+                  <i class="bi bi-bell"></i> Notification Preferences
+              </li>
+
+              <li class="dropdown-item">
+                  <i class="bi bi-headset"></i> 24x7 Customer Care
+              </li>
+
+              <li class="dropdown-item">
+                  <i class="bi bi-graph-up"></i> Advertise
+              </li>
+
+              <li class="dropdown-item">
+                  <i class="bi bi-download"></i> Download App
+              </li>
+
+          </ul>
+      </li>
+
+    </ul>
+
+  </div>
+</nav>
+<!-- ================= NAVBAR END ================= -->
+
+<!-- MAIN CONTENT -->
+<div class="container page-wrapper">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card custom-card p-4 text-center mt-4">
+
+        <h2 class="mb-3 fw-bold text-primary">Welcome to MART CART</h2>
+        <p class="text-muted">Shop the best deals, explore categories, or start selling your items.</p>
+
+        <div class="mt-4">
+          <a href="login.html" class="btn btn-primary btn-rounded me-2 mb-2">Login / Signup</a>
+          <a href="home.html" class="btn btn-outline-secondary btn-rounded me-2 mb-2">Start Shopping</a>
+          <a href="seller.html" class="btn btn-outline-success btn-rounded mb-2">Become a Seller</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hover Dropdown Script -->
+<script>
+const dots = document.getElementById("moreDropdown");
+const menu = document.getElementById("moreMenu");
+
+dots.addEventListener("mouseenter", () => {
+    menu.classList.add("show");
+});
+menu.addEventListener("mouseleave", () => {
+    menu.classList.remove("show");
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<div class="footer-line"></div>
+
+  
+
+</body>
+</html>

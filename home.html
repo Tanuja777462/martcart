@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MART CART - Home</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="abcd.png">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* BULLET STYLE */
+        .subcategory-dropdown {
+            width: 220px !important;
+            padding: 12px 0 !important;
+        }
+
+        .subcategory-item-text {
+            padding: 10px 18px;
+            display: block;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .subcategory-item-text:hover {
+            background: #eaf1ff;
+            padding-left: 24px;
+        }
+
+        .subcategory-header {
+            font-weight: bold;
+            padding: 8px 16px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .subcategory-bullet::before {
+            content: "• ";
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- LOGIN CHECK -->
+<script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+</script>
+
+<!-- OTP SUCCESS -->
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("verified") === "true") {
+        setTimeout(() => {
+            alert("OTP Verified Successfully! ✔");
+        }, 400);
+    }
+</script>
+
+<!-- BACKGROUND BRANDING -->
+<div class="logo-pattern"></div>
+<img src="abcd.png" class="corner-logo corner-top-left">
+<img src="abcd.png" class="corner-logo corner-top-right">
+<img src="abcd.png" class="corner-logo corner-bottom-left">
+<img src="abcd.png" class="corner-logo corner-bottom-right">
+<img src="abcd.png" class="center-big-logo">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container-fluid px-4">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" href="index.html">
+            <img src="abcd.png" class="logo-img" alt="MART CART">
+        </a>
+
+        <!-- SEARCH BAR -->
+        <div class="search-container mx-auto">
+            <input type="text" placeholder="Search for Products, Brands and More">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- NAV RIGHT -->
+        <ul class="navbar-nav ms-auto align-items-center">
+
+            <!-- ABOUT BUTTON -->
+            <li class="nav-item me-4">
+                <a href="about.html" class="btn btn-outline-dark">
+                    <i class="bi bi-info-circle"></i> About
+                </a>
+            </li>
+
+            <!-- LOGIN -->
+            <li class="nav-item dropdown me-4">
+                <button class="btn btn-primary dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle me-2"></i> Login
+                </button>
+
+                <ul class="dropdown-menu shadow">
+
+                    <div class="d-flex justify-content-between mb-2 px-2">
+                        <span class="text-muted">New customer?</span>
+                        <a href="signup.html" class="fw-bold text-primary">Sign Up</a>
+                    </div>
+
+                    <hr>
+
+                    <li class="dropdown-item" onclick="location.href='profile.html'">
+                        <i class="bi bi-person-fill"></i> My Profile
+                    </li>
+
+                    <li class="dropdown-item" onclick="location.href='orders.html'">
+                        <i class="bi bi-box-seam"></i> Orders
+                    </li>
+
+                    <li class="dropdown-item" onclick="location.href='wishlist.html'">
+                        <i class="bi bi-heart-fill"></i> Wishlist
+                    </li>
+
+                    <li class="dropdown-item">
+                        <i class="bi bi-star-fill"></i> Rewards
+                    </li>
+
+                    <li class="dropdown-item">
+                        <i class="bi bi-gift-fill"></i> Gift Cards
+                    </li>
+
+                </ul>
+            </li>
+
+            <!-- CART -->
+            <li class="nav-item me-4">
+                <a href="cart.html" class="btn btn-outline-secondary">
+                    <i class="bi bi-cart"></i> Cart
+                </a>
+            </li>
+
+            <!-- SELLER -->
+            <li class="nav-item">
+                <a href="seller.html" class="btn btn-outline-primary">Become Seller</a>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
+
+<!-- ===========================================================
+     CATEGORY SECTION
+=========================================================== -->
+<div class="container category-grid-section">
+    <div class="row text-center">
+
+        <!-- MINUTES -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop1')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e00302d428f5c7be.png?q=100" class="category-grid-img">
+            </div>
+
+            <p>Minutes</p>
+
+            <div class="subcategory-dropdown" id="drop1">
+
+                <span class="subcategory-item-text subcategory-bullet">Instant Delivery</span>
+                <span class="subcategory-item-text subcategory-bullet">Nearby Stores</span>
+
+                <div class="subcategory-header">More Items</div>
+
+                <a href="all-products.html#snacks" class="subcategory-item-text subcategory-bullet">Snacks</a>
+                <a href="all-products.html#groceries" class="subcategory-item-text subcategory-bullet">Groceries</a>
+                <a href="all-products.html#vegetables" class="subcategory-item-text subcategory-bullet">Vegetables</a>
+                <a href="all-products.html#icecreams" class="subcategory-item-text subcategory-bullet">Ice creams</a>
+                <a href="all-products.html#cooldrinks" class="subcategory-item-text subcategory-bullet">Cool drinks</a>
+
+            </div>
+        </div>
+
+        <!-- MOBILES -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop2')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/5f2ee7f883cdb774.png?q=100" class="category-grid-img">
+            </div>
+
+            <p>Mobiles & Tablets</p>
+
+            <div class="subcategory-dropdown" id="drop2">
+
+                <div class="subcategory-header">Devices</div>
+
+                <a href="all-products.html#smartphones" class="subcategory-item-text subcategory-bullet">Smartphones</a>
+                <a href="all-products.html#tablets" class="subcategory-item-text subcategory-bullet">Tablets</a>
+
+                <div class="subcategory-header">Brands</div>
+
+                <a href="all-products.html#apple" class="subcategory-item-text subcategory-bullet">Apple</a>
+                <a href="all-products.html#oppo" class="subcategory-item-text subcategory-bullet">Oppo</a>
+                <a href="all-products.html#mi" class="subcategory-item-text subcategory-bullet">Mi</a>
+                <a href="all-products.html#vivo" class="subcategory-item-text subcategory-bullet">Vivo</a>
+                <a href="all-products.html#poco" class="subcategory-item-text subcategory-bullet">Poco</a>
+
+            </div>
+        </div>
+
+        <!-- FASHION -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop3')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.yuBCR8tsNLSKbCCXdUHoRQHaFE" class="category-grid-img">
+            </div>
+
+            <p>Fashion</p>
+
+            <div class="subcategory-dropdown" id="drop3">
+
+                <div class="subcategory-header">Men's Wear</div>
+
+                <a href="all-products.html#mens" class="subcategory-item-text subcategory-bullet">Jeans</a>
+                <a href="all-products.html#mens" class="subcategory-item-text subcategory-bullet">Shirts</a>
+
+                <div class="subcategory-header">Women's Wear</div>
+
+                <a href="all-products.html#womens" class="subcategory-item-text subcategory-bullet">Saree</a>
+                <a href="all-products.html#womens" class="subcategory-item-text subcategory-bullet">Kurtas</a>
+                <a href="all-products.html#womens" class="subcategory-item-text subcategory-bullet">Gowns</a>
+
+            </div>
+        </div>
+
+        <!-- ELECTRONICS -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop4')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.HXI_b7CNjaV5jN5oAIB6vAHaDq" class="category-grid-img">
+            </div>
+
+            <p>Electronics</p>
+
+            <div class="subcategory-dropdown" id="drop4">
+
+                <div class="subcategory-header">Devices</div>
+
+                <a href="all-products.html#laptops" class="subcategory-item-text subcategory-bullet">Laptops</a>
+                <a href="all-products.html#cameras" class="subcategory-item-text subcategory-bullet">Cameras</a>
+
+                <div class="subcategory-header">More Electronics</div>
+
+                <a href="all-products.html#tvs" class="subcategory-item-text subcategory-bullet">TVs</a>
+                <a href="all-products.html#ac" class="subcategory-item-text subcategory-bullet">AC</a>
+                <a href="all-products.html#refrigerators" class="subcategory-item-text subcategory-bullet">Refrigerator</a>
+                <a href="all-products.html#washing" class="subcategory-item-text subcategory-bullet">Washing Machine</a>
+
+            </div>
+        </div>
+
+        <!-- HOME -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop5')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.70-acnPbB_MTaAoECnEVywHaEc" class="category-grid-img">
+            </div>
+
+            <p>Home & Furniture</p>
+
+            <div class="subcategory-dropdown" id="drop5">
+
+                <a href="all-products.html#sofas" class="subcategory-item-text subcategory-bullet">Sofas</a>
+                <a href="all-products.html#beds" class="subcategory-item-text subcategory-bullet">Beds</a>
+
+                <div class="subcategory-header">Furniture</div>
+
+                <a href="all-products.html#chairs" class="subcategory-item-text subcategory-bullet">Chairs</a>
+                <a href="all-products.html#tables" class="subcategory-item-text subcategory-bullet">Table</a>
+
+            </div>
+        </div>
+
+        <!-- APPLIANCES -->
+        <div class="col-6 col-md-3 col-lg-2 category-box" onclick="toggleDropdown('drop6')">
+
+            <div class="cat-icon-wrap">
+                <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e90944802d996756.jpg?q=100" class="category-grid-img">
+            </div>
+
+            <p>TVs & Appliances</p>
+
+            <div class="subcategory-dropdown" id="drop6">
+
+                <a href="all-products.html#tvs" class="subcategory-item-text subcategory-bullet">Smart TVs</a>
+                <a href="all-products.html#refrigerators" class="subcategory-item-text subcategory-bullet">Refrigerators</a>
+                <a href="all-products.html#washing" class="subcategory-item-text subcategory-bullet">Washing Machines</a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ===========================================================
+     TOP DEALS SECTION
+=========================================================== -->
+<div class="container top-deals-section">
+
+    <h2 class="fw-bold mb-4">
+        Top Deals
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="top-deals-card custom-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.Xl5yeEBbLyC8lwIVE1DeiQHaE7">
+                <h5>Smartphone X</h5>
+                <p class="text-success">₹15,999</p>
+                <button class="btn btn-primary w-100" onclick="location.href='item.html'">
+                    View Item
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="top-deals-card custom-card">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.UsSneeJwQSJTV3OyvD4leQHaHa">
+                <h5>Wireless Earbuds</h5>
+                <p class="text-success">₹1,299</p>
+                <button class="btn btn-primary w-100" onclick="location.href='item.html'">
+                    View Item
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="top-deals-card custom-card">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.rf9OXw53T63_6fpHayVjhQHaHa">
+                <h5>Smart Watch</h5>
+                <p class="text-success">₹2,499</p>
+                <button class="btn btn-primary w-100" onclick="location.href='item.html'">
+                    View Item
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="top-deals-card custom-card">
+                <img src="https://static1.makeuseofimages.com/wordpress/wp-content/uploads/2021/11/TREBLAB-HD77-Black.jpg">
+                <h5>Bluetooth Speaker</h5>
+                <p class="text-success">₹999</p>
+                <button class="btn btn-primary w-100" onclick="location.href='item.html'">
+                    View Item
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+    function toggleDropdown(id) {
+        document.querySelectorAll(".subcategory-dropdown").forEach(drop => {
+            if (drop.id !== id) {
+                drop.classList.remove("show");
+            }
+        });
+
+        document.getElementById(id).classList.toggle("show");
+    }
+
+    document.addEventListener("click", e => {
+        if (!e.target.closest(".category-box")) {
+            document.querySelectorAll(".subcategory-dropdown").forEach(d => {
+                d.classList.remove("show");
+            });
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="footer-line"></div>
+
+    <footer>
+        © 2025  MART CARD | Designed by <strong>MAT</strong>
+    </footer>
+</body>
+</html>
